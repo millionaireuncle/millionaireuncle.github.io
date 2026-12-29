@@ -230,6 +230,11 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
   .scene.themes .t h2 { font-size: clamp(34px, 4.6vw, 64px); }
   .who { inset: auto 0 29%; }
   .topics .v { margin-right: calc(var(--pad) * -1); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%); mask-image: linear-gradient(90deg, transparent, #000 9%); }
+  /* 위젯: 글은 제목 너비만큼만 쓰고 나머지를 위젯에 준다. 오른쪽 여백도 조금 쓴다 */
+  .widgets .pin { grid-template-columns: max-content minmax(0, 1fr); column-gap: 4vw; }
+  .widgets .sub { width: 0; min-width: max(100%, 12.5em); }
+  .widgets .v { margin-right: calc(var(--pad) * -0.6); }
+  .wid { width: min(100%, 112svh, 1040px); gap: 20px; }
   .foot { grid-template-columns: 1fr 2.2fr; }
 }
 @media (max-width: 899px) {
@@ -241,7 +246,8 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
   .nav { grid-template-columns: 1fr auto; }
   .dots { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; translate: -50%; transition: opacity 0.3s; }
   .last .dots { opacity: 0; } /* 바닥글과 겹치지 않게 */
-  .wid { grid-template-columns: 1fr; gap: 12px; width: min(66vw, 27svh); }
+  /* 세 장의 높이는 너비의 두 배쯤. 글 · 점을 뺀 높이를 다 쓴다 */
+  .wid { grid-template-columns: 1fr; gap: 10px; width: min(76vw, calc(50svh - 172px)); translate: 0 -19px; }
   .wid .big { grid-area: auto; }
   .stats .v { gap: 8px; }
   .tiles { gap: 8px; }
@@ -267,7 +273,7 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
   .faces { margin-block: 12px; }
   .note { min-height: 72px; padding-block: 10px; }
   .save { margin-top: 12px; padding: 11px; }
-  .wid { width: min(66vw, 24svh); gap: 8px; }
+  .wid { width: min(76vw, calc(50svh - 140px)); gap: 8px; translate: 0; }
   .chart { padding-block: 12px; }
   .chart p { font-size: 16px; }
   .part { height: 18px; margin-top: 8px; }
