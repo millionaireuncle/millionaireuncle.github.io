@@ -62,7 +62,7 @@ main { --ink-sub: #484b61; }
 .motion .t > :nth-child(3) { transition-delay: 0.2s; }
 .motion .on .t > * { opacity: 1; translate: 0; }
 .v { position: relative; display: grid; place-items: center; min-height: 0; }
-/* 기록 카드와 위젯 카드의 폭 */
+/* 기록 · 통계 · 위젯 카드의 폭 */
 main { --card: clamp(400px, 56svh, 560px); }
 .card { border-radius: 28px; background: var(--surface); box-shadow: 0 18px 50px -18px rgba(46, 48, 71, 0.28); }
 
@@ -158,7 +158,7 @@ h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
 
 /* ── 통계 ── */
 .stats .v { gap: 12px; align-content: center; }
-.tiles, .chart { width: min(100%, clamp(400px, 60svh, 620px)); }
+.tiles, .chart { width: min(100%, var(--card)); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .tiles li { padding: 14px 16px; border-radius: 20px; font-size: 14px; line-height: 1.35; color: var(--ink-sub); --e: clamp(0, calc((var(--p) + 0.14 - var(--i) * 0.07) * 8), 1); opacity: var(--e); translate: 0 calc((1 - var(--e)) * 16px); }
 .tiles b { display: block; margin-top: 4px; font: 24px/1.2 var(--title); color: var(--ink); white-space: nowrap; }
@@ -246,13 +246,16 @@ html:not(.motion) .wid .big { grid-area: 1 / 2 / 3; }
   .foot { grid-template-columns: 1fr 2.2fr; }
 }
 @media (min-width: 900px), (min-width: 600px) and (max-height: 560px) {
-  /* 위젯: 글은 제목 너비만큼만 쓰고, 카드가 화면 높이를 다 쓴다 */
-  .widgets .pin { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: 4vw; }
-  .widgets .sub { width: 0; min-width: max(100%, 12.5em); }
+  /* 위젯: 카드가 화면 높이를 다 쓴다 */
   .motion .widgets .pin { grid-template-rows: none; align-content: center; padding-block: 0; }
   .motion .widgets .v { height: 100vh; height: 100svh; margin-block: 0; padding-top: 76px; padding-bottom: 62px; }
 }
 @media (max-height: 560px) { .widgets { --spare: 36px; } }
+/* 가로로 눕힌 휴대폰: 위젯만 글과 카드를 좌우로 */
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 560px) {
+  .widgets .pin { grid-template-columns: max-content minmax(0, 1fr); align-items: center; column-gap: 4vw; }
+  .widgets .sub { width: 0; min-width: max(100%, 12.5em); }
+}
 @media (max-width: 899px) {
   .chart, .sheet { font-size: 15px; }
 }
