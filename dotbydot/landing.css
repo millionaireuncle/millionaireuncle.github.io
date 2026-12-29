@@ -243,13 +243,18 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
 }
 /* 세로 화면: 위젯을 한 줄로 쌓는다 */
 @media (max-width: 599px) {
-  /* 다른 장면의 카드처럼 가로를 채운다. 세 장이 한 화면보다 길어서, 글은 그대로 두고 스크롤만큼 카드가 올라간다.
-     .v는 화면 맨 아래까지 넓히고(아래 여백 --low), 마지막 카드는 점 위에서 멈춘다 */
+  /* 다른 장면의 카드처럼 가로를 채운다. 한 장씩 보이다가 스크롤하면 다음 카드가 아래에서 올라와 앞 카드 위에 포개진다.
+     --w 카드 너비(마지막 월간 카드가 다 들어가게) · --a --b 작은 · 큰 카드 높이 · --k 앞 카드가 위로 보이는 만큼.
+     .v는 화면 맨 아래까지 넓히고(--low), 카드는 점 위에서 멈춘다. 더미는 늘 가운데에 온다 */
   .wid { grid-template-columns: 1fr; gap: 14px; width: 100%; }
   .widgets { --low: 5svh; }
-  .motion .widgets { height: 230vh; height: 230svh; }
-  .motion .widgets .v { --q: clamp(0, calc((var(--p) - 0.12) / 0.7), 1); container-type: size; align-content: start; margin: -14px -24px calc(var(--low) * -1); padding: 14px 24px 56px; overflow: hidden; --fade: linear-gradient(transparent, #000 16px calc(100% - 54px), transparent calc(100% - 42px)); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-  .motion .wid { translate: 0 min(0px, calc((100cqh - 100%) * var(--q))); }
+  .motion .widgets { height: 270vh; height: 270svh; }
+  .motion .widgets .v { container-type: size; align-content: start; margin: -14px -24px calc(var(--low) * -1); padding: 14px 24px 56px; overflow: hidden; --fade: linear-gradient(transparent, #000 14px calc(100% - 54px), transparent calc(100% - 42px)); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  .motion .wid { --q1: clamp(0, calc((var(--p) - 0.1) / 0.34), 1); --q2: clamp(0, calc((var(--p) - 0.54) / 0.34), 1); --w: min(100cqw, calc((100cqh - 32px) / 1.048)); --a: calc(var(--w) * 0.473); --b: calc(var(--w) * 1.048); --k: clamp(16px, calc((100cqh - var(--b)) / 2), 40px); align-items: start; width: var(--w); translate: 0 calc((100cqh - var(--a) - var(--q1) * var(--k) - var(--q2) * (var(--k) + var(--b) - var(--a))) / 2); }
+  .motion .widgets .wid img { grid-area: 1 / 1; transform-origin: top; filter: drop-shadow(0 0 12px rgba(46, 48, 71, 0.2)); }
+  .motion .widgets .wid img:nth-child(1) { scale: calc(1 - 0.04 * var(--q1) - 0.04 * var(--q2)); }
+  .motion .widgets .wid img:nth-child(2) { opacity: 1; translate: 0 calc(var(--k) + (1 - var(--q1)) * 100cqh); scale: calc(1 - 0.04 * var(--q2)); transition: none; }
+  .motion .widgets .wid img:nth-child(3) { opacity: 1; translate: 0 calc(2 * var(--k) + (1 - var(--q2)) * 100cqh); transition: none; }
   .wid .big { grid-area: auto; }
   .stats .v { gap: 8px; }
   .tiles { gap: 8px; }
