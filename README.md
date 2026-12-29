@@ -16,8 +16,9 @@ assets/site.css                공용 스타일 (라이트·다크)
 <앱>/delete-account/...        계정 삭제 안내 (Google Play가 요구, 계정이 있는 앱만). 언어별 폴더는 privacy와 같다
 <앱>/licenses/...              오픈소스 라이선스. 언어별 폴더는 privacy와 같다. 언어마다 같은 목록은 _includes/에 두고 include로 넣는다
 <앱>/terms/...                 이용약관 (점점처럼 약관이 있는 앱만). 언어별 폴더는 privacy와 같다
+<앱>/support/...               고객 지원: 문의 방법과 자주 묻는 질문 (App Store의 지원 URL, 점점만). 언어별 폴더는 privacy와 같다
 _includes/<앱>-licenses.html    라이선스 목록 (앱 저장소의 스크립트가 만든다. 두 앱 모두 pnpm licenses:page)
-dotbydot/<문서>/index.html      점점의 문서(privacy · terms · licenses · delete-account) 입구. 스토어에 적는 언어 없는 주소라, 브라우저 언어로 ko/ en/ ja/ zh-Hant/ 중 하나로 보낸다 (그 밖은 en)
+dotbydot/<문서>/index.html      점점의 문서(privacy · terms · licenses · delete-account · support) 입구. 스토어에 적는 언어 없는 주소라, 브라우저 언어로 ko/ en/ ja/ zh-Hant/ 중 하나로 보낸다 (그 밖은 en)
 dotbydot/version.json          점점의 OS별 최신 버전 {"ios","android"}. 앱 설정의 '버전 정보' 줄이 읽어 '1.0.0 · 최신 버전' · '1.0.0 · 업데이트 가능'을 보인다. 새 버전 출시가 승인되면 고친다
 stayvoca/index.html            소개 페이지 입구. 브라우저 언어로 ko/ en/ ja/ zh-Hant/ 중 하나로 보낸다 (그 밖은 en)
 stayvoca/<언어>/index.html     Stay Voca 소개 페이지. 스크롤하면 장면이 바뀐다. 언어마다 구성이 같다

@@ -40,4 +40,13 @@ th { background: var(--surface); }
 .apps { list-style: none; padding: 0; }
 .apps li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
 .apps strong { font-size: 17px; }
+/* 자주 묻는 질문: 누르면 답이 펼쳐진다 (<details>) */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 4px; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.faq details p { margin: 0 4px 10px; }
+.faq details p:last-child { margin-bottom: 18px; }
 footer { color: var(--muted); font-size: 13px; margin-top: 48px; }
