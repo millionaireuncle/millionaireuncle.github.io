@@ -25,6 +25,11 @@ stayvoca/<언어>/index.html     Stay Voca 소개 페이지. 스크롤하면 장
 stayvoca/landing.css, .js      소개 페이지 스타일과 스크롤 장면
 stayvoca/img/                  소개 페이지 그림 (콩이, 아이콘, 언어별 Google Play 배지·공유 이미지)
 stayvoca/fonts/                앱 글꼴에서 페이지에 나오는 글자만 뽑은 woff2. 문구를 고치면 python3 stayvoca/_fonts.py
+dotbydot/index.html            점점 소개 페이지 입구. stayvoca/index.html과 같다
+dotbydot/<언어>/index.html     점점 소개 페이지. dotbydot/_landing.py가 만드니 직접 고치지 않는다
+dotbydot/_landing.py           소개 페이지의 문구 · 장면 · 바닥글(사업자 정보는 약관에서 읽는다)과 글꼴을 만든다. 고친 뒤 python3 dotbydot/_landing.py (fonttools · brotli 필요)
+dotbydot/landing.css, .js      점점 소개 페이지 스타일과 스크롤 장면
+dotbydot/img/, fonts/          점점 소개 페이지 그림(로고, 도토, 테마, 언어별 위젯 · 공유 이미지)과 글자만 뽑은 글꼴
 ```
 
 앱 폴더 이름은 짧은 영문 소문자로 한다(`stayvoca`). 주소가 스토어 등록 정보와 앱 설정 화면에 들어가므로 정한 뒤에는 바꾸지 않는다.
