@@ -381,14 +381,14 @@ def page(lang):
     </div>
   </section>
 
-  <section class="scene widgets" style="--len: 1.6; {c[6]}">
+  <section class="scene widgets" style="{c[6]}">
     <div class="pin">
       {text(t["widgets"])}
       <div class="v" aria-hidden="true">
         <div class="wid">
-          <img src="../img/{lang}/widget-today.webp" width="732" height="346" alt="" loading="lazy" />
-          <img src="../img/{lang}/widget-year.webp" width="732" height="346" alt="" loading="lazy" />
-          <img class="big" src="../img/{lang}/widget-month.webp" width="732" height="767" alt="" loading="lazy" />
+          <img src="../img/{lang}/widget-today.webp" width="976" height="462" alt="" loading="lazy" />
+          <img src="../img/{lang}/widget-year.webp" width="976" height="462" alt="" loading="lazy" />
+          <img class="big" src="../img/{lang}/widget-month.webp" width="976" height="1023" alt="" loading="lazy" />
         </div>
       </div>
     </div>
