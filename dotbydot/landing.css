@@ -64,11 +64,12 @@ main { --ink-sub: #484b61; }
 .v { position: relative; display: grid; place-items: center; min-height: 0; }
 .card { border-radius: 28px; background: var(--surface); box-shadow: 0 18px 50px -18px rgba(46, 48, 71, 0.28); }
 
-/* ── 위쪽 줄: 앱 이름 · 장면마다 물드는 점 · 언어 ── */
-.nav { position: fixed; z-index: 10; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px max(14px, calc(50vw - 620px)); }
+/* ── 위쪽 줄: 앱 이름 · 언어. 장면마다 물드는 점은 화면 아래 ── */
+.nav { position: fixed; z-index: 10; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px max(14px, calc(50vw - 620px)); }
 .brand { display: flex; align-items: center; gap: 9px; justify-self: start; min-height: 44px; padding: 0 16px 0 14px; border-radius: 99px; background: var(--pill); font: 19px/1 var(--title); text-decoration: none; }
 .brand img { width: 40px; }
-.dots { display: flex; gap: 7px; padding: 9px 13px; border-radius: 99px; background: var(--pill); }
+.dots { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; translate: -50%; display: flex; gap: 7px; padding: 9px 13px; border-radius: 99px; background: var(--pill); transition: opacity 0.3s; }
+.last .dots { opacity: 0; } /* 바닥글과 겹치지 않게 */
 .dots i { position: relative; width: 11px; height: 11px; border-radius: 50%; background: var(--empty); }
 .dots i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c); scale: 0; transition: scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .dots .on::after, html:not(.motion) .dots i::after { scale: 1; }
@@ -85,7 +86,7 @@ main { --ink-sub: #484b61; }
 /* ── 첫 화면: 온보딩의 점 하트. 칸 22 · 간격 6인 앱의 격자를 둥근 테두리 안에 채우고, 스크롤하면 테두리가 화면 가득 커진다 ── */
 .hero { --P: clamp(22px, min(4.5svh, 7.4vw), 42px); --dot: calc(var(--P) * 0.786); --p: 0; --top: 66px; --gap: clamp(10px, 1.1vw, 20px); --round: clamp(28px, 2.6vw, 44px); }
 .motion .hero { margin-bottom: -100vh; margin-bottom: -100svh; }
-.hero .pin { display: grid; grid-template-rows: none; justify-items: center; align-content: center; gap: 0; min-height: 100svh; padding: calc(var(--top) + 20px) 20px 32px; overflow: hidden; text-align: center; background: var(--panel); }
+.hero .pin { display: grid; grid-template-rows: none; justify-items: center; align-content: center; gap: 0; min-height: 100svh; padding: calc(var(--top) + 12px) 20px 54px; overflow: hidden; text-align: center; background: var(--panel); }
 /* 테두리: 판 바깥을 여백 색으로 덮는다 */
 .panel { --k: calc(1 - clamp(0, var(--p) / 0.34, 1)); position: absolute; z-index: 1; inset: calc(var(--top) * var(--k)) calc(var(--gap) * var(--k)) calc(var(--gap) * var(--k)); border-radius: calc(var(--round) * var(--k)); box-shadow: 0 0 0 100px var(--outer); pointer-events: none; }
 .heart { position: relative; display: grid; grid-template-columns: repeat(11, var(--P)); grid-auto-rows: var(--P); place-items: center; }
@@ -242,10 +243,6 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
 }
 /* 세로 화면: 위젯을 한 줄로 쌓는다 */
 @media (max-width: 599px) {
-  /* 앱 이름 · 언어와 겹치지 않게 점은 화면 아래에 */
-  .nav { grid-template-columns: 1fr auto; }
-  .dots { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; translate: -50%; transition: opacity 0.3s; }
-  .last .dots { opacity: 0; } /* 바닥글과 겹치지 않게 */
   /* 세 장의 높이는 너비의 두 배쯤. 글 · 점을 뺀 높이를 다 쓴다 */
   .wid { grid-template-columns: 1fr; gap: 10px; width: min(76vw, calc(50svh - 172px)); translate: 0 -19px; }
   .wid .big { grid-area: auto; }
