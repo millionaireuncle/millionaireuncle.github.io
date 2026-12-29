@@ -243,8 +243,13 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
 }
 /* 세로 화면: 위젯을 한 줄로 쌓는다 */
 @media (max-width: 599px) {
-  /* 세 장의 높이는 너비의 두 배쯤. 글 · 점을 뺀 높이를 다 쓴다 */
-  .wid { grid-template-columns: 1fr; gap: 10px; width: min(76vw, calc(50svh - 172px)); translate: 0 -19px; }
+  /* 다른 장면의 카드처럼 가로를 채운다. 세 장이 한 화면보다 길어서, 글은 그대로 두고 스크롤만큼 카드가 올라간다.
+     .v는 화면 맨 아래까지 넓히고(아래 여백 --low), 마지막 카드는 점 위에서 멈춘다 */
+  .wid { grid-template-columns: 1fr; gap: 14px; width: 100%; }
+  .widgets { --low: 5svh; }
+  .motion .widgets { height: 230vh; height: 230svh; }
+  .motion .widgets .v { --q: clamp(0, calc((var(--p) - 0.12) / 0.7), 1); container-type: size; align-content: start; margin: -14px -24px calc(var(--low) * -1); padding: 14px 24px 56px; overflow: hidden; --fade: linear-gradient(transparent, #000 16px calc(100% - 54px), transparent calc(100% - 42px)); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+  .motion .wid { translate: 0 min(0px, calc((100cqh - 100%) * var(--q))); }
   .wid .big { grid-area: auto; }
   .stats .v { gap: 8px; }
   .tiles { gap: 8px; }
@@ -270,7 +275,8 @@ html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
   .faces { margin-block: 12px; }
   .note { min-height: 72px; padding-block: 10px; }
   .save { margin-top: 12px; padding: 11px; }
-  .wid { width: min(76vw, calc(50svh - 140px)); gap: 8px; translate: 0; }
+  .widgets { --low: 52px; }
+  .wid { gap: 10px; }
   .chart { padding-block: 12px; }
   .chart p { font-size: 16px; }
   .part { height: 18px; margin-top: 8px; }
