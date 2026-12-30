@@ -6,6 +6,7 @@
 
 앱 저장소가 이 저장소 옆(../dot-by-dot)에 있고 pnpm install이 되어 있어야 한다(글꼴). 사업자 정보는 이용약관(terms/)에서 읽는다.
 """
+import json
 import math
 import calendar
 import random
@@ -53,6 +54,8 @@ TOPICS = [
 TEXT = {
     "ko": {
         "name": "점점", "title": "점점: 하루 한 칸 캔버스 일기", "language": "한국어",
+        "search": "기분, 루틴, 독서, 습관을 하루 한 칸 색으로 기록하는 캔버스 일기 앱. 한 달과 한 해를 한눈에 보고, 통계와 위젯으로 매일 이어 가요.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "alts": (["투 더 문 도토 테마", "산타 도토 테마", "남극 펭귄 도토 테마"], ["오늘 기록 위젯", "연간 캔버스 위젯", "월간 달력 위젯"]),
         "h1": "오늘 하루는<br />어떤 색상인가요?", "lead": "기분, 루틴 등 원하는 주제로 캔버스를 만들어요.",
         "promise": ["하루 한 칸", "점점 일상을", "물들여요"], "spot": "점점",
         "topics": ("무엇이든 담는<br />인생 캔버스", "기분부터 취미까지, 원하는 주제로 만들어요"),
@@ -73,6 +76,8 @@ TEXT = {
     },
     "en": {
         "name": "Dot by Dot", "title": "Dot by Dot: Daily Canvas Diary", "language": "English",
+        "search": "A canvas diary app that colors one dot a day for your mood, routines, reading and habits. See your month and year at a glance, with stats and widgets.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "alts": (["To the Moon Doto theme", "Santa Doto theme", "Antarctic Penguin Doto theme"], ["Today’s record widget", "Year canvas widget", "Month calendar widget"]),
         "h1": "What color is<br />your day today?", "lead": "Make a canvas for anything you like, from mood to routines.",
         "promise": ["One dot a day", "slowly color", "your days"], "spot": "slowly",
         "topics": ("A life canvas<br />for anything", "From moods to hobbies, pick any topic"),
@@ -93,6 +98,8 @@ TEXT = {
     },
     "ja": {
         "name": "てんてん", "title": "てんてん：1日1マスのキャンバス日記", "language": "日本語",
+        "search": "気分、ルーティン、読書、習慣を1日1マスの色で記録するキャンバス日記アプリ。ひと月も1年もひと目で見られて、統計とウィジェットで毎日続けられます。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "alts": (["トゥ・ザ・ムーン ドトのテーマ", "サンタ ドトのテーマ", "南極ペンギン ドトのテーマ"], ["今日の記録ウィジェット", "年間キャンバスのウィジェット", "月間カレンダーのウィジェット"]),
         "h1": "今日はどんな色の<br />一日ですか?", "lead": "気分やルーティンなど、好きなことでキャンバスを作れます。",
         "promise": ["1日1マス", "少しずつ", "毎日を彩る"], "spot": "少しずつ",
         "topics": ("なんでも残せる<br />人生キャンバス", "気分から趣味まで、好きなことで作れます"),
@@ -113,6 +120,8 @@ TEXT = {
     },
     "zh-Hant": {
         "name": "點點", "title": "點點：一天一格畫布日記", "language": "繁體中文",
+        "search": "用一天一格的顏色，記錄心情、日常習慣與閱讀的畫布日記 App。一個月、一整年一目瞭然，還有統計和小工具陪你每天持續。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "alts": (["To the Moon 多多主題", "聖誕老人多多主題", "南極企鵝多多主題"], ["今日紀錄小工具", "年度畫布小工具", "月曆小工具"]),
         "h1": "今天是什麼顏色的<br />一天呢?", "lead": "心情、日常習慣等，想記錄什麼都能建立畫布。",
         "promise": ["一天一格", "點點為日常", "上色"], "spot": "點點",
         "topics": ("什麼都能記錄的<br />人生畫布", "從心情到興趣，想記錄什麼都可以"),
@@ -139,6 +148,20 @@ LOOKS = ["moon", "xmas", "antarctic"]
 def mix(a, b, t):
     ca, cb = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b))
     return "#%02x%02x%02x" % tuple(round(x + (y - x) * t) for x, y in zip(ca, cb))
+
+
+def app_data(lang, t):
+    """검색 엔진이 읽는 앱 정보(schema.org). 화면에는 보이지 않는다"""
+    data = {
+        "@context": "https://schema.org", "@type": "MobileApplication",
+        "name": t["title"], "alternateName": t["name"], "description": t["search"], "inLanguage": lang,
+        "url": f"{SITE}{lang}/", "image": f"{SITE}img/icon.png",
+        "applicationCategory": "LifestyleApplication", "operatingSystem": "Android, iOS",
+        "downloadUrl": re.findall(r'href="(https://[^"]+)"', STORES),
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+        "author": {"@type": "Organization", "name": "millionaireuncle", "url": SITE.replace("dotbydot/", "")},
+    }
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def heart():
@@ -253,13 +276,13 @@ def page(lang):
         fill = "".join(f'<i style="--v: {part.count(k) / len(part) * 100:.2f}%; --c: {COLORS[MOOD[k - 1]]}"></i>' for k in range(5, 0, -1) if k in part)
         weeks += f'<div><div class="bar" style="--i: {i}"><div>{fill}</div></div>{a}–{b}</div>'
     looks = ""
-    for i, (k, line) in enumerate(zip(LOOKS, t["looks"])):
+    for i, (k, line, alt) in enumerate(zip(LOOKS, t["looks"], t["alts"][0])):
         who = "".join(f'<img src="../img/{k}-{f}.webp" width="240" height="240" alt="" loading="lazy" style="--i: {f}" />' for f in range(1, 6))
         looks += f"""
-      <div class="look l{i}" aria-hidden="true">
+      <div class="look l{i}">
         <picture>
           <source srcset="../img/{k}-tall.webp" media="(max-aspect-ratio: 1)" />
-          <img src="../img/{k}-wide.webp" width="1200" height="660" alt="" loading="lazy" />
+          <img src="../img/{k}-wide.webp" width="1200" height="660" alt="{alt}" loading="lazy" />
         </picture>
         <div class="who"><p class="t-font">{line}</p><div>{who}</div></div>
       </div>"""
@@ -279,17 +302,18 @@ def page(lang):
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{t["title"]}</title>
-  <meta name="description" content="{t["lead"]}" />
+  <meta name="description" content="{t["search"]}" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="{SITE}{lang}/" />
 {alternates}
   <link rel="alternate" hreflang="x-default" href="{SITE}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{t["title"]}" />
-  <meta property="og:description" content="{t["lead"]}" />
+  <meta property="og:description" content="{t["search"]}" />
   <meta property="og:url" content="{SITE}{lang}/" />
   <meta property="og:image" content="{SITE}img/{lang}/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{app_data(lang, t)}</script>
   <link rel="icon" href="../img/icon.png" />
   <link rel="apple-touch-icon" href="../img/icon.png" />
   <link rel="stylesheet" href="../landing.css" />
@@ -384,11 +408,11 @@ def page(lang):
   <section class="scene widgets" style="{c[6]}">
     <div class="pin">
       {text(t["widgets"])}
-      <div class="v" aria-hidden="true">
+      <div class="v">
         <div class="wid">
-          <img src="../img/{lang}/widget-today.webp" width="976" height="462" alt="" loading="lazy" />
-          <img src="../img/{lang}/widget-year.webp" width="976" height="462" alt="" loading="lazy" />
-          <img class="big" src="../img/{lang}/widget-month.webp" width="976" height="1023" alt="" loading="lazy" />
+          <img src="../img/{lang}/widget-today.webp" width="976" height="462" alt="{t["alts"][1][0]}" loading="lazy" />
+          <img src="../img/{lang}/widget-year.webp" width="976" height="462" alt="{t["alts"][1][1]}" loading="lazy" />
+          <img class="big" src="../img/{lang}/widget-month.webp" width="976" height="1023" alt="{t["alts"][1][2]}" loading="lazy" />
         </div>
       </div>
     </div>
