@@ -53,10 +53,10 @@ TOPICS = [
 
 TEXT = {
     "ko": {
-        "name": "점점", "title": "점점: 하루 한 칸 캔버스 일기", "language": "한국어",
-        "search": "기분, 루틴, 독서, 습관을 하루 한 칸 색으로 기록하는 캔버스 일기 앱. 한 달과 한 해를 한눈에 보고, 통계와 위젯으로 매일 이어 가요.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "name": "점점", "title": "점점: 하루 한 칸 감정일기·습관 기록", "language": "한국어",
+        "search": "감정일기, 기분 기록, 습관 트래커를 하나로. 하루 한 칸 색으로 채우면 한 해가 그림이 되는 픽셀 다이어리 앱이에요. 통계와 위젯으로 매일 이어 가요.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
         "alts": (["투 더 문 도토 테마", "산타 도토 테마", "남극 펭귄 도토 테마"], ["오늘 기록 위젯", "연간 캔버스 위젯", "월간 달력 위젯"]),
-        "h1": "오늘 하루는<br />어떤 색상인가요?", "lead": "기분, 루틴 등 원하는 주제로 캔버스를 만들어요.",
+        "h1": "오늘 하루는<br />어떤 색상인가요?", "lead": "기분도 습관도, 하루 한 칸 <br />색으로 남기는 다이어리",
         "promise": ["하루 한 칸", "점점 일상을", "물들여요"], "spot": "점점",
         "topics": ("무엇이든 담는<br />인생 캔버스", "기분부터 취미까지, 원하는 주제로 만들어요"),
         "names": ["기분", "미라클 모닝", "독서 시간", "집안일", "문화생활", "반려동물", "공부 시간", "나들이", "마음 표현", "날씨"],
@@ -75,10 +75,10 @@ TEXT = {
         "links": ["이용약관", "개인정보 처리방침", "계정 삭제", "오픈소스 라이선스", "자주 묻는 질문"], "langs": "언어",
     },
     "en": {
-        "name": "Dot by Dot", "title": "Dot by Dot: Daily Canvas Diary", "language": "English",
-        "search": "A canvas diary app that colors one dot a day for your mood, routines, reading and habits. See your month and year at a glance, with stats and widgets.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "name": "Dot by Dot", "title": "Dot by Dot: Year in Pixels", "language": "English",
+        "search": "Year in pixels mood tracker, habit tracker and diary. Color one dot a day and see your month and year at a glance, with stats and widgets.",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
         "alts": (["To the Moon Doto theme", "Santa Doto theme", "Antarctic Penguin Doto theme"], ["Today’s record widget", "Year canvas widget", "Month calendar widget"]),
-        "h1": "What color is<br />your day today?", "lead": "Make a canvas for anything you like, from mood to routines.",
+        "h1": "What color is<br />your day today?", "lead": "A year in pixels diary <br />for your moods and habits",
         "promise": ["One dot a day", "slowly color", "your days"], "spot": "slowly",
         "topics": ("A life canvas<br />for anything", "From moods to hobbies, pick any topic"),
         "names": ["Mood", "Miracle Morning", "Reading time", "Chores", "Culture", "Pet care", "Study time", "Outings", "Kindness", "Weather"],
@@ -97,10 +97,10 @@ TEXT = {
         "links": ["Terms of Use", "Privacy Policy", "Delete account", "Open source licenses", "Help and FAQ"], "langs": "Language",
     },
     "ja": {
-        "name": "てんてん", "title": "てんてん：1日1マスのキャンバス日記", "language": "日本語",
-        "search": "気分、ルーティン、読書、習慣を1日1マスの色で記録するキャンバス日記アプリ。ひと月も1年もひと目で見られて、統計とウィジェットで毎日続けられます。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "name": "てんてん", "title": "てんてん：1日1マスの気分日記・習慣記録", "language": "日本語",
+        "search": "気分日記も、習慣トラッカーも、ひとこと日記も。1日1マス、色で埋めると1年が絵になる日記アプリです。統計とウィジェットで毎日続けられます。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
         "alts": (["トゥ・ザ・ムーン ドトのテーマ", "サンタ ドトのテーマ", "南極ペンギン ドトのテーマ"], ["今日の記録ウィジェット", "年間キャンバスのウィジェット", "月間カレンダーのウィジェット"]),
-        "h1": "今日はどんな色の<br />一日ですか?", "lead": "気分やルーティンなど、好きなことでキャンバスを作れます。",
+        "h1": "今日はどんな色の<br />一日ですか?", "lead": "気分も習慣も、1日1マス<br />色で残す日記アプリ",
         "promise": ["1日1マス", "少しずつ", "毎日を彩る"], "spot": "少しずつ",
         "topics": ("なんでも残せる<br />人生キャンバス", "気分から趣味まで、好きなことで作れます"),
         "names": ["気分", "朝活", "読書時間", "家事", "カルチャー", "ペット", "勉強時間", "おでかけ", "気持ちを伝える", "天気"],
@@ -119,10 +119,10 @@ TEXT = {
         "links": ["利用規約", "プライバシーポリシー", "アカウント削除", "オープンソースライセンス", "よくある質問"], "langs": "言語",
     },
     "zh-Hant": {
-        "name": "點點", "title": "點點：一天一格畫布日記", "language": "繁體中文",
-        "search": "用一天一格的顏色，記錄心情、日常習慣與閱讀的畫布日記 App。一個月、一整年一目瞭然，還有統計和小工具陪你每天持續。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
+        "name": "點點", "title": "點點：一天一格心情日記・習慣打卡", "language": "繁體中文",
+        "search": "心情日記、習慣打卡、情緒紀錄都在這裡。一天塗一格，一整年變成一幅畫的日記 App，還有統計和小工具陪你每天持續。",  # 검색 결과 · 공유 미리보기에만 쓰는 소개(화면에는 없음)
         "alts": (["To the Moon 多多主題", "聖誕老人多多主題", "南極企鵝多多主題"], ["今日紀錄小工具", "年度畫布小工具", "月曆小工具"]),
-        "h1": "今天是什麼顏色的<br />一天呢?", "lead": "心情、日常習慣等，想記錄什麼都能建立畫布。",
+        "h1": "今天是什麼顏色的<br />一天呢?", "lead": "心情和習慣，一天一格<br />用顏色記錄的日記 App",
         "promise": ["一天一格", "點點為日常", "上色"], "spot": "點點",
         "topics": ("什麼都能記錄的<br />人生畫布", "從心情到興趣，想記錄什麼都可以"),
         "names": ["心情", "奇蹟早晨", "閱讀時間", "家事", "藝文生活", "毛小孩", "學習時間", "出遊", "表達心意", "天氣"],
@@ -337,6 +337,7 @@ def page(lang):
     <div class="heart" aria-hidden="true">{heart()}</div>
     <div class="words">
       <h1>{t["h1"]}</h1>
+      <p class="lead">{t["lead"]}</p>
       {STORES}
     </div>
   </div>

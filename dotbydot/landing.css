@@ -86,7 +86,7 @@ main { --card: clamp(400px, 56svh, 560px); }
 .lang [aria-current] { font-weight: 700; }
 
 /* ── 첫 화면: 온보딩의 점 하트. 칸 22 · 간격 6인 앱의 격자를 둥근 테두리 안에 채우고, 스크롤하면 테두리가 화면 가득 커진다 ── */
-.hero { --P: clamp(22px, min(4.5svh, 7.4vw), 42px); --dot: calc(var(--P) * 0.786); --p: 0; --top: 66px; --gap: clamp(10px, 1.1vw, 20px); --round: clamp(28px, 2.6vw, 44px); }
+.hero { --P: clamp(17px, min(4svh, 7.4vw), 42px); --dot: calc(var(--P) * 0.786); --p: 0; --top: 66px; --gap: clamp(10px, 1.1vw, 20px); --round: clamp(28px, 2.6vw, 44px); }
 .motion .hero { margin-bottom: -100vh; margin-bottom: -100svh; }
 .hero .pin { display: grid; grid-template-rows: none; justify-items: center; align-content: center; gap: 0; min-height: 100svh; padding: calc(var(--top) + 12px) 20px 54px; overflow: hidden; text-align: center; background: var(--panel); }
 /* 테두리: 판 바깥을 여백 색으로 덮는다 */
@@ -100,6 +100,10 @@ main { --card: clamp(400px, 56svh, 560px); }
 /* 글자 뒤 바탕은 h1에 둬서 글자와 함께 나타난다 */
 .words h1 { padding: 0.2em 0.6em; background: radial-gradient(closest-side, var(--panel) 62%, transparent); }
 h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
+/* 무슨 앱인지 알려 주는 한 줄. 좁은 화면에서만 두 줄로 */
+.lead { padding: 0 1em; background: radial-gradient(closest-side, var(--panel) 70%, transparent); color: var(--ink-sub); font-size: clamp(17px, 1.7vw, 23px); line-height: 1.5; }
+@media (min-width: 700px) { .lead br { display: none; } }
+@media (max-width: 350px) { .hero { --P: 18px; } h1 { font-size: 29px; } }
 .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(10px, 2.4svh, 26px); }
 .stores a { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 148px; min-height: 48px; padding: 8px 18px; border-radius: 16px; background: var(--ink); color: var(--bg); font: 18px/1.2 var(--title); text-decoration: none; transition: scale 0.25s; }
 .stores svg { flex: none; width: 21px; height: 21px; }
