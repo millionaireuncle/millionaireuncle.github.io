@@ -65,7 +65,8 @@ TEXT = {
         "note": "마음 편히 쉼. 산책하다 본 노을이 예뻤다.", "save": "저장",
         "year": ("한눈에 보는<br />한 달, 한 해", "완성된 캔버스는 이미지로 저장하고 공유해요"),
         "month": "12월", "week": "일월화수목금토",
-        "stats": ("통계로 살펴보는<br />하루의 흐름", "주, 월, 연 통계로 돌아봐요"), "spread": "전체 분포", "weekly": "주별 비율",
+        "stats": ("통계로 살펴보는<br />하루의 흐름", "캔버스별 통계를 확인하고, 나를 돌아봐요"), "spread": "전체 분포", "weekly": "주별 비율",
+        "period": "2026년 12월", "spans": ["주", "월", "연"],
         "tiles": ["기록", "평균", "최장 연속"], "days": "일",
         "themes": ("다양한 테마로 꾸며봐요", "상점에서 더 다양한 테마를 만나 보세요"),
         "looks": ["달로 떠난 도토에게 운명의 상대가!?", "울어도 괜찮아. 모두에게 선물을!", "펭귄 무리에서 도토를 찾아봐요!"],
@@ -87,7 +88,8 @@ TEXT = {
         "note": "Took it easy. Lovely sunset on my walk.", "save": "Save",
         "year": ("Your month and year<br />at a glance", "Save and share your canvas as an image"),
         "month": "Dec", "week": "SMTWTFS",
-        "stats": ("See your days<br />in stats", "Look back by week, month and year"), "spread": "Overall", "weekly": "By week",
+        "stats": ("See your days<br />in stats", "Check the stats for each canvas and reflect on yourself"), "spread": "Overall", "weekly": "By week",
+        "period": "Dec 2026", "spans": ["Week", "Month", "Year"],
         "tiles": ["Recorded", "Average", "Longest streak"], "days": " days",
         "themes": ("Decorate with cute themes", "Find more themes in the shop"),
         "looks": ["Doto’s soulmate, on the moon!?", "It’s okay to cry. Gifts for all!", "Find Doto among the penguins!"],
@@ -109,7 +111,8 @@ TEXT = {
         "note": "のんびり休んだ。散歩中の夕焼けがきれい。", "save": "保存",
         "year": ("ひと月も1年も<br />ひと目で", "完成したキャンバスは、画像で保存して共有できます"),
         "month": "12月", "week": "日月火水木金土",
-        "stats": ("統計で見る<br />毎日の流れ", "週・月・年の統計で振り返れます"), "spread": "全体の分布", "weekly": "週ごとの割合",
+        "stats": ("統計で見る<br />毎日の流れ", "キャンバスごとの統計を見て、自分を振り返れます"), "spread": "全体の分布", "weekly": "週ごとの割合",
+        "period": "2026年12月", "spans": ["週", "月", "年"],
         "tiles": ["記録", "平均", "最長連続"], "days": "日",
         "themes": ("かわいいテーマで飾ろう", "ショップでもっといろんなテーマに出会えます"),
         "looks": ["月へ行ったドトに運命の相手が!?", "泣いても大丈夫。みんなに贈り物!", "ペンギンの中からドトを探そう!"],
@@ -131,7 +134,8 @@ TEXT = {
         "note": "放鬆地休息。散步時看到的晚霞好美。", "save": "儲存",
         "year": ("一個月、一整年，<br />一目瞭然", "完成的畫布可以儲存成圖片並分享"),
         "month": "12月", "week": "日一二三四五六",
-        "stats": ("用統計看見<br />每天的變化", "用週、月、年統計回顧"), "spread": "整體分布", "weekly": "每週比例",
+        "stats": ("用統計看見<br />每天的變化", "查看每張畫布的統計，回顧自己"), "spread": "整體分布", "weekly": "每週比例",
+        "period": "2026年12月", "spans": ["週", "月", "年"],
         "tiles": ["紀錄", "平均", "最長連續"], "days": " 天",
         "themes": ("用可愛的主題來裝飾", "到商店看看更多主題"),
         "looks": ["飛向月球的多多，遇見命定的對象!?", "哭了也沒關係，禮物人人有份!", "在企鵝群裡找出多多吧!"],
@@ -141,6 +145,8 @@ TEXT = {
         "links": ["使用條款", "隱私權政策", "刪除帳號", "開放原始碼授權", "常見問題"], "langs": "語言",
     },
 }
+# 고르는 칸의 아래 화살표(앱 ChevronDownIcon)
+DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>'
 DOCS = ["terms", "privacy", "delete-account", "licenses", "support"]
 LOOKS = ["moon", "xmas", "antarctic"]
 
@@ -213,9 +219,9 @@ def pictures():
     days.update({(12, d): MOOD[f - 1] for d, f in enumerate(DECEMBER, 1)})
     days.update({(12, d): None for d in (29, 30, 31)})
     # 연간 화면처럼 한 칸이 한 달
-    at = lambda k: (k[0] * 20 - 10, k[1] * 12 - 6)
-    dots_svg(here / "img/year-empty.svg", 240, 372, 9.6, [(' class="e"', [at(k) for k in days])])
-    dots_svg(here / "img/year.svg", 240, 372, 9.6, [(f' stroke="{COLORS[c]}"', [at(k) for k, v in days.items() if v == c]) for c in MOOD])
+    at = lambda k: (k[0] * 25 - 12.5, k[1] * 12 - 6)
+    dots_svg(here / "img/year-empty.svg", 300, 372, 9.6, [(' class="e"', [at(k) for k in days])])
+    dots_svg(here / "img/year.svg", 300, 372, 9.6, [(f' stroke="{COLORS[c]}"', [at(k) for k, v in days.items() if v == c]) for c in MOOD])
 
 
 def business(lang):
@@ -269,6 +275,8 @@ def page(lang):
     average = t["moods"][5 - math.floor(sum(6 - k for k in DECEMBER) / n + 0.5)]
     values = (f'{n}{unit.format(f" / {n}")}', average, f'{n}{unit.format("")}')
     tiles = "".join(f'<li class="card" style="--i: {i}">{name}<b>{v}</b></li>' for i, (name, v) in enumerate(zip(t["tiles"], values)))
+    # 기간 이름 · 주월연(월을 고른 모습) · 캔버스 선택: 앱 통계 화면의 위쪽 두 줄(src/screens/stats-picker-row.tsx)
+    spans = "".join(f'<li{" class=" + chr(34) + "on" + chr(34) if i == 1 else ""}>{x}</li>' for i, x in enumerate(t["spans"]))
     weeks = ""
     for i, (a, b) in enumerate([(1, 5), (6, 12), (13, 19), (20, 26), (27, 31)]):
         part = DECEMBER[a - 1:b]
@@ -377,7 +385,7 @@ def page(lang):
       <div class="v" aria-hidden="true">
         <div class="duo">
           <div class="card cal"><header>😊 {t["names"][0]}<span>{t["month"]}</span></header><ol>{cal}</ol></div>
-          <div class="card months"><header><span>2026</span></header><div class="fill"><img src="../img/year-empty.svg" width="240" height="372" alt="" /><img src="../img/year.svg" width="240" height="372" alt="" /></div></div>
+          <div class="card months"><header>😊 {t["names"][0]}<span>2026</span></header><div class="fill"><img src="../img/year-empty.svg" width="300" height="372" alt="" /><img src="../img/year.svg" width="300" height="372" alt="" /></div></div>
         </div>
       </div>
     </div>
@@ -387,6 +395,8 @@ def page(lang):
     <div class="pin">
       {text(t["stats"])}
       <div class="v" aria-hidden="true">
+        <div class="pick"><p>{t["period"]}{DOWN}</p><ul>{spans}</ul></div>
+        <p class="card which">😊 {t["names"][0]}{DOWN}</p>
         <ul class="tiles">{tiles}</ul>
         <div class="card chart">
           <p>{t["spread"]}</p>

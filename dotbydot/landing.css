@@ -62,8 +62,8 @@ main { --ink-sub: #484b61; }
 .motion .t > :nth-child(3) { transition-delay: 0.2s; }
 .motion .on .t > * { opacity: 1; translate: 0; }
 .v { position: relative; display: grid; place-items: center; min-height: 0; }
-/* 기록 · 통계 · 위젯 카드의 폭 */
-main { --card: clamp(400px, 56svh, 560px); }
+/* --card 기록 · 통계 · 위젯 카드의 폭. 휴대폰에서는 화면을 꽉 채운다(아래 599px) · --mini 주제 캔버스 카드와 한 달 · 한 해 카드의 폭 */
+main { --card: clamp(360px, 50.4svh, 504px); --mini: clamp(240px, 38svh, 440px); }
 .card { border-radius: 28px; background: var(--surface); box-shadow: 0 18px 50px -18px rgba(46, 48, 71, 0.28); }
 
 /* ── 위쪽 줄: 앱 이름 · 언어. 장면마다 물드는 점은 화면 아래 ── */
@@ -123,7 +123,7 @@ h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
 .topics .v { gap: clamp(14px, 2.4svh, 24px); align-content: center; justify-items: start; }
 .row { display: flex; gap: clamp(14px, 1.4vw, 22px); width: max-content; translate: calc(var(--p) * -30%) 0; }
 .row + .row { translate: calc(var(--p) * 30% - 38%) 0; }
-.mini { width: clamp(240px, 38svh, 440px); padding: 1.1em 1.2em 1.2em; border-radius: 22px; }
+.mini { width: var(--mini); padding: 1.1em 1.2em 1.2em; border-radius: 22px; }
 .mini p { font: 18px/1.3 var(--title); margin-bottom: 0.7em; }
 .mini img { width: 100%; height: auto; }
 
@@ -137,32 +137,44 @@ h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
 .faces img { width: 86%; margin: 0 auto 6px; transition: scale 0.4s cubic-bezier(0.3, 1.7, 0.5, 1); }
 .record:not([data-step]) .f1, .record:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f1, .record[data-step="1"] .f2, .record[data-step="0"] .f3 { opacity: 1; }
 .record:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f1 img, .record[data-step="1"] .f2 img, .record[data-step="0"] .f3 img { scale: 1.14; }
-.note { min-height: 92px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--field); font-size: 16px; }
+.note { padding: 11px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--field); font-size: 16px; line-height: 1.5; }
 .note span { background: linear-gradient(var(--ink), var(--ink)) no-repeat; --w: clamp(0, calc((var(--p) - 0.45) / 0.33), 1); -webkit-background-clip: text; background-clip: text; background-size: calc(var(--w) * 100%) 100%; color: transparent; -webkit-box-decoration-break: slice; }
-.save { display: block; margin-top: 16px; padding: 15px; border-radius: 18px; background: var(--ink); color: var(--bg); font: 19px/1.3 var(--title); text-align: center; transition: scale 0.25s; }
-.record[data-step="6"] .save { scale: 0.96; }
+.save { display: block; margin-top: 16px; padding: 15px; border-radius: 18px; background: var(--ink); color: var(--bg); font: 19px/1.3 var(--title); text-align: center; }
+/* 눌렸다가 돌아온다: 멈춘 모습에서는 입력칸과 너비가 같게 */
+.record[data-step="6"] .save { animation: press 0.45s ease-out; }
+@keyframes press { 40% { scale: 0.96; } }
 
-/* ── 한 달 · 한 해: 달력이 차고 나면 한 해가 옆에서 나온다 ── */
-.year { --m: clamp(0, calc(var(--p) / 0.46), 1); --y: clamp(0, calc((var(--p) - 0.42) / 0.5), 1); }
-.duo { position: relative; width: min(100%, clamp(420px, 80svh, 800px)); aspect-ratio: 1.12; }
-.duo > * { position: absolute; top: 50%; padding: 20px 20px 18px; translate: 0 -50%; }
+/* ── 한 달 · 한 해: 달력이 차고 나면 한 해 카드가 오른쪽(휴대폰은 아래)에서 나와 달력 위에 포개진다 ──
+   두 장의 너비는 주제 캔버스 카드와 같고(--mini), 포갠 너비만 조금 넓다. --peek 휴대폰에서 달력이 위로 보이는 만큼 */
+.year { --m: clamp(0, calc(var(--p) / 0.46), 1); --y: clamp(0, calc((var(--p) - 0.42) / 0.5), 1); --peek: 0px; }
+.motion .year .v { container-type: size; }
+.duo { display: grid; align-items: center; width: min(100%, var(--mini) * 1.3); }
+.duo > * { grid-area: 1 / 1; width: min(100%, var(--mini)); padding: 20px 20px 18px; }
 .duo header { display: flex; justify-content: space-between; margin-bottom: 12px; font: 18px/1.3 var(--title); }
 .duo header span { color: var(--ink-sub); font: 14px/1.7 var(--body); }
-.cal { left: 0; z-index: 1; width: 62%; }
 .cal ol { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px 3px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--ink-sub); }
 .cal .in { position: relative; aspect-ratio: 1; margin-top: 2px; }
 .cal .in::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: var(--empty); opacity: 0.7; }
 .cal .in img { position: absolute; inset: 0; width: 100%; height: 100%; scale: clamp(0, calc(var(--m) * 32 - var(--i)), 1); }
 .cal .in:has(img)::before { opacity: calc(0.7 - clamp(0, calc(var(--m) * 32 - var(--i)), 1) * 0.7); }
-.months header { justify-content: flex-end; }
-.months { right: 0; width: 52%; translate: calc((1 - var(--y)) * 26%) -50% !important; opacity: clamp(0, calc(var(--y) * 5), 1); }
-.fill { position: relative; }
+.months { box-shadow: 0 0 22px rgba(46, 48, 71, 0.16), 0 18px 50px -18px rgba(46, 48, 71, 0.28); justify-self: end; margin-top: var(--peek); translate: calc((1 - var(--y)) * 40%) 0; opacity: clamp(0, calc(var(--y) * 5), 1); }
+/* 머리줄 · 여백(92px)을 뺀 높이에 그림(300×372)이 다 들어가는 너비 */
+.fill { position: relative; width: min(100%, (100cqh - var(--peek) - 92px) * 0.806); margin-inline: auto; }
 .fill img { width: 100%; height: auto; }
 .fill img + img { position: absolute; inset: 0; --e: calc(var(--y) * 130% - 15%); -webkit-mask: linear-gradient(170deg, #000 calc(var(--e) - 12%), transparent calc(var(--e) + 12%)); mask: linear-gradient(170deg, #000 calc(var(--e) - 12%), transparent calc(var(--e) + 12%)); }
 
 /* ── 통계 ── */
-.stats .v { gap: 12px; align-content: center; }
-.tiles, .chart { width: min(100%, var(--card)); }
+.stats .v { gap: 12px; align-content: center; scale: 0.9; } /* 카드 · 글자 · 간격을 함께 10% 작게 */
+.pick, .which, .tiles, .chart { width: min(100%, var(--card) / 0.9); } /* 묶음을 0.9로 줄이는 만큼 넓게 */
+/* 위쪽 두 줄: 기간 이름과 주 · 월 · 연, 캔버스 선택(앱 통계 화면과 같은 순서) */
+.pick, .pick p, .pick ul, .which { display: flex; align-items: center; }
+.pick { justify-content: space-between; gap: 12px; }
+.pick p { gap: 5px; font: 23px/1.3 var(--title); white-space: nowrap; }
+.pick svg, .which svg { flex: none; width: 18px; }
+.pick ul { padding: 3px; border-radius: 13px; background: var(--empty); color: var(--ink-sub); font-size: 15px; line-height: 1.4; }
+.pick li { padding: 5px 14px; border-radius: 10px; }
+.pick .on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.which { justify-content: space-between; padding: 12px 16px 12px 20px; border-radius: 18px; font: 18px/1.3 var(--title); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .tiles li { padding: 14px 16px; border-radius: 20px; font-size: 14px; line-height: 1.35; color: var(--ink-sub); --e: clamp(0, calc((var(--p) + 0.14 - var(--i) * 0.07) * 8), 1); opacity: var(--e); translate: 0 calc((1 - var(--e)) * 16px); }
 .tiles b { display: block; margin-top: 4px; font: 24px/1.2 var(--title); color: var(--ink); white-space: nowrap; }
@@ -172,7 +184,7 @@ h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
 .part { display: flex; height: 24px; margin-top: 12px; border-radius: 7px; overflow: hidden; background: var(--empty); }
 .part i { width: calc(var(--v) * clamp(0, var(--p) * 2, 1)); background: var(--c); }
 .weeks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7%; margin-top: 14px; text-align: center; font-size: 13px; color: var(--ink-sub); }
-.bar { height: clamp(110px, 21svh, 280px); margin-bottom: 7px; border-radius: 9px; overflow: hidden; background: var(--empty); }
+.bar { height: clamp(72px, 12svh, 150px); margin-bottom: 7px; border-radius: 9px; overflow: hidden; background: var(--empty); }
 /* 회색 막대가 먼저 있고 아래부터 차오른다 */
 .bar div { display: flex; flex-direction: column; height: 100%; clip-path: inset(calc(100% - clamp(0, calc((var(--p) - 0.12 - var(--i) * 0.1) * 3), 1) * 100%) 0 0 0); }
 .bar i { height: var(--v); background: var(--c); }
@@ -191,6 +203,9 @@ h1 { font-size: clamp(34px, min(6.6vw, 9svh), 84px); line-height: 1.18; }
 .who div img { width: 20%; height: auto; }
 .motion .who img { translate: 0 60%; opacity: 0; transition: translate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.3s; transition-delay: calc(var(--i) * 60ms); }
 .motion .themes[data-step="0"] .l0 .who img, .motion .themes[data-step="1"] .l1 .who img, .motion .themes[data-step="2"] .l2 .who img { translate: 0; opacity: 1; }
+html:not(.motion) .duo { gap: 14px; }
+html:not(.motion) .duo > * { grid-area: auto; justify-self: center; }
+html:not(.motion) .fill { width: 100%; }
 html:not(.motion) .themes .pin { min-height: 100svh; align-content: start; }
 
 /* ── 위젯: 한 장씩 보이다가 스크롤하면 다음 카드가 아래에서 올라와 앞 카드 위에 포개진다 ──
@@ -242,6 +257,7 @@ html:not(.motion) .wid .big { grid-area: 1 / 2 / 3; }
   .motion .pin { grid-template-rows: none; align-content: center; }
   .scene { --vis: 62svh; }
   .v { height: 70svh; }
+  html:not(.motion) .duo { grid-template-columns: 1fr 1fr; width: min(100%, var(--mini) * 2 + 14px); } /* 위아래로 놓으면 장면보다 길다 */
   .hero .pin, .cells .pin, .themes .pin { grid-template-columns: 1fr; }
   .motion .themes .pin { align-content: start; padding-top: 13svh; }
   .scene.themes .t h2 { font-size: clamp(34px, 4.6vw, 64px); }
@@ -265,17 +281,27 @@ html:not(.motion) .wid .big { grid-area: 1 / 2 / 3; }
 }
 /* 세로 화면: 위젯을 한 줄로 쌓는다 */
 @media (max-width: 599px) {
+  main { --card: 600px; }
+  .year { --peek: 52px; }
+  .duo { align-items: start; }
+  .months { translate: 0 calc((1 - var(--y)) * 40%); }
+  html:not(.motion) .year { --peek: 0px; }
   html:not(.motion) .wid { grid-template-columns: 1fr; gap: 14px; }
   .widgets { --spare: 32px; }
   html:not(.motion) .wid .big { grid-area: auto; }
-  .stats .v { gap: 8px; }
+  /* 10% 작게 줄여도 폭은 제목 줄에 맞춰 꽉 차게: 줄인 만큼 미리 넓힌다 */
+  .stats .v { gap: 8px; width: calc(100% / 0.9); margin-inline: calc((100% - 100% / 0.9) / 2); }
+  .pick p { font-size: 20px; }
+  .pick ul { font-size: 13px; }
+  .pick li { padding: 5px 12px; }
+  .which { padding: 10px 14px 10px 16px; border-radius: 16px; font-size: 16px; }
   .tiles { gap: 8px; }
   .tiles li { padding: 11px 11px 12px; border-radius: 16px; font-size: 12px; white-space: nowrap; }
   .tiles b { font-size: 21px; }
   .tiles small { font-size: 12px; }
   .chart { padding: 15px 18px; border-radius: 20px; }
   .part { margin-top: 10px; }
-  .bar { height: clamp(84px, 16svh, 160px); }
+  .bar { height: clamp(48px, 9.5svh, 96px); }
 }
 @media (max-width: 420px) {
   .stores { gap: 8px; margin-inline: -6px; }
@@ -290,7 +316,6 @@ html:not(.motion) .wid .big { grid-area: 1 / 2 / 3; }
   .t .sub { font-size: 16px; }
   .sheet { padding: 28px 20px 18px; }
   .faces { margin-block: 12px; }
-  .note { min-height: 72px; padding-block: 10px; }
   .save { margin-top: 12px; padding: 11px; }
   .widgets { --low: 52px; }
   .chart { padding-block: 12px; }
